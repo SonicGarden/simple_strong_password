@@ -3,7 +3,8 @@ require 'active_model'
 module ActiveModel
   module Validations
     class StrongPasswordValidator < ActiveModel::EachValidator
-      SYMBOL_CHARACTERS = %( !”#$%&’()*+,-./:;<=>?@[\]^_`{|}~).freeze
+      # NOTE: ” and ’ are not ASCII, but they are kept for backward compatibility because they counted as symbols up to v0.2.0
+      SYMBOL_CHARACTERS = %q( !"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~”’).freeze
       SYMBOL_REGEXP = Regexp.new("[#{Regexp.escape(SYMBOL_CHARACTERS)}]")
       DEFAULT_REQUIRED_CHAR_CATEGORY_COUNT = 3
 
